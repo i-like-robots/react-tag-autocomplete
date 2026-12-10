@@ -1,5 +1,9 @@
 # Changelog
 
+## v7.5.2
+
+- Fixed an issue where open options could be click after disabling the input, contributed by @Xapollon430
+
 ## v7.5.1
 
 - Added exports for `NewOptionValue` and `NoOptionsValue` symbols
