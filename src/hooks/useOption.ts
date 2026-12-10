@@ -12,7 +12,7 @@ export function useOption(index: number): UseOptionState {
   const optionRef = useRef<HTMLDivElement>(null)
   const option = managerRef.current.state.options[index]
   const active = index === managerRef.current.state.activeIndex
-  const disabled = isDisabled || (option.disabled ?? false)
+  const disabled = isDisabled || option.disabled || false
   const selected = findTagIndex(option, managerRef.current.state.selected) > -1
 
   const onClick = useCallback(() => {
