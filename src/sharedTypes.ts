@@ -1,3 +1,5 @@
+import type React from 'react'
+
 export type ClassNames = {
   root: string
   rootIsActive: string
@@ -50,6 +52,8 @@ export type OnCollapse = () => void
 export type OnExpand = () => void
 
 export type OnInput = (value: string) => void
+
+export type OnPaste = (event: React.ClipboardEvent<HTMLInputElement>) => void
 
 export type OnShouldCollapse = (value: string) => boolean
 
