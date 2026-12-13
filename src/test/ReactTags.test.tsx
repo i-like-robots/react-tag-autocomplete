@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import { Harness, MockedOnAdd } from './Harness'
 import { suggestions } from '../../example/src/countries'
-import type { MockedOnDelete, MockedOnInput, MockedOnValidate } from './Harness'
+import type { MockedOnDelete, MockedOnInput, MockedOnPaste, MockedOnValidate } from './Harness'
 import type { SuggestionsTransform } from '../sharedTypes'
 
 describe('React Tags Autocomplete', () => {
@@ -226,6 +226,25 @@ describe('React Tags Autocomplete', () => {
       expect(callback).toHaveBeenNthCalledWith(1, 'f')
       expect(callback).toHaveBeenNthCalledWith(2, 'fr')
       expect(callback).toHaveBeenNthCalledWith(3, 'fra')
+    })
+
+    it('calls the paste callback with the clipboard event', () => {
+      const callback = harness.props.onPaste as MockedOnPaste
+      const clipboardData = { getData: () => 'France, Germany' }
+
+      fireEvent.paste(harness.input, { clipboardData })
+
+      expect(callback).toHaveBeenCalledOnce()
+      expect(callback.mock.calls[0][0].clipboardData.getData('text')).toBe('France, Germany')
+    })
+
+    it('does not call the paste callback when disabled', () => {
+      const callback = harness.props.onPaste as MockedOnPaste
+
+      harness.rerender({ isDisabled: true })
+      fireEvent.paste(harness.input, { clipboardData: { getData: () => 'France' } })
+
+      expect(callback).not.toHaveBeenCalled()
     })
 
     it('collapses the listbox if expanded when the escape key is pressed', async () => {

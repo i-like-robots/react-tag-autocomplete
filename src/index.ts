@@ -7,6 +7,7 @@ export type {
   OnCollapse,
   OnExpand,
   OnInput,
+  OnPaste,
   OnValidate,
   SuggestionsTransform,
   TagSelected,
