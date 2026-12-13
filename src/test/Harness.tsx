@@ -5,7 +5,7 @@ import { ReactTags } from '..'
 import type { ReactTagsAPI, ReactTagsProps } from '..'
 import type { MockedFunction } from 'vitest'
 import type { RenderOptions, RenderResult } from '@testing-library/react'
-import type { OnAdd, OnDelete, OnInput, OnValidate, PublicAPI } from '../sharedTypes'
+import type { OnAdd, OnDelete, OnInput, OnPaste, OnValidate, PublicAPI } from '../sharedTypes'
 
 // HACK: <https://github.com/jsdom/jsdom/issues/1695>
 window.HTMLElement.prototype.scrollTo = vi.fn(() => null)
@@ -15,6 +15,7 @@ window.HTMLCanvasElement.prototype.getContext = vi.fn(() => null)
 export type MockedOnAdd = MockedFunction<OnAdd>
 export type MockedOnDelete = MockedFunction<OnDelete>
 export type MockedOnInput = MockedFunction<OnInput>
+export type MockedOnPaste = MockedFunction<OnPaste>
 export type MockedOnValidate = MockedFunction<OnValidate>
 
 type HarnessProps = ReactTagsProps & { ref?: React.MutableRefObject<ReactTagsAPI> }
@@ -34,6 +35,7 @@ export class Harness {
       onExpand: vi.fn(),
       onFocus: vi.fn(),
       onInput: vi.fn(),
+      onPaste: vi.fn(),
       onValidate: vi.fn(() => true),
       ref: React.createRef(),
     }
