@@ -1,7 +1,7 @@
 import React, { useContext } from 'react'
 import { GlobalContext } from '../contexts'
 import { useInput, useInputSizer } from '../hooks'
-import type { ClassNames } from '../sharedTypes'
+import type { ClassNames, OnPaste } from '../sharedTypes'
 
 type InputRendererProps = React.ComponentPropsWithoutRef<'input'> & {
   classNames: ClassNames
@@ -20,6 +20,7 @@ export type InputProps = {
   ariaDescribedBy?: string
   ariaErrorMessage?: string
   delimiterKeys: string[]
+  onPaste?: OnPaste
   placeholderText: string
   render?: InputRenderer
 }
@@ -30,6 +31,7 @@ export function Input({
   ariaDescribedBy,
   ariaErrorMessage,
   delimiterKeys,
+  onPaste,
   placeholderText,
   render = DefaultInput,
 }: InputProps): React.JSX.Element {
@@ -39,6 +41,7 @@ export function Input({
     ariaDescribedBy,
     ariaErrorMessage,
     delimiterKeys,
+    onPaste,
   })
   const text = value.length < placeholderText.length ? placeholderText : value
   const { width, sizerProps } = useInputSizer({ allowResize, text })

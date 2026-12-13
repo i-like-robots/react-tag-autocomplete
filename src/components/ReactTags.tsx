@@ -34,6 +34,7 @@ import type {
   OnExpand,
   OnFocus,
   OnInput,
+  OnPaste,
   OnShouldCollapse,
   OnShouldExpand,
   OnValidate,
@@ -90,6 +91,7 @@ type ReactTagsProps = {
   onExpand?: OnExpand
   onFocus?: OnFocus
   onInput?: OnInput
+  onPaste?: OnPaste
   onShouldCollapse?: OnShouldCollapse
   onShouldExpand?: OnShouldExpand
   onValidate?: OnValidate
@@ -136,6 +138,7 @@ function ReactTags(
     onExpand,
     onFocus,
     onInput,
+    onPaste,
     onShouldCollapse,
     onShouldExpand,
     onValidate,
@@ -218,6 +221,7 @@ function ReactTags(
             ariaDescribedBy={ariaDescribedBy}
             ariaErrorMessage={ariaErrorMessage}
             delimiterKeys={delimiterKeys}
+            onPaste={onPaste}
             placeholderText={placeholderText}
             render={renderInput}
           />
