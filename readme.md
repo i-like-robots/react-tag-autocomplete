@@ -96,6 +96,7 @@ function CountrySelector() {
 - [`onExpand`](#onExpand-optional)
 - [`onFocus`](#onFocus-optional)
 - [`onInput`](#oninput-optional)
+- [`onPaste`](#onpaste-optional)
 - [`onShouldCollapse`](#onShouldCollapse-optional)
 - [`onShouldExpand`](#onShouldExpand-optional)
 - [`onValidate`](#onValidate-optional)
@@ -258,6 +259,24 @@ const [value, setValue] = useState('')
 
 function onInput(value) {
   setValue(value)
+}
+```
+
+#### onPaste (optional)
+
+Callback function called when text is pasted into the input. Receives the clipboard event, so you can read the pasted text and add tags yourself. Call `event.preventDefault()` if you do not want the pasted text to be added to the input value. Example:
+
+```js
+function onPaste(event) {
+  const text = event.clipboardData.getData('text')
+
+  text
+    .split(',')
+    .map((label) => label.trim())
+    .filter(Boolean)
+    .forEach((label) => onAdd({ label, value: label }))
+
+  event.preventDefault()
 }
 ```
 

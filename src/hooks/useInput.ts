@@ -2,6 +2,7 @@ import type React from 'react'
 import { useContext, useMemo } from 'react'
 import { KeyNames, VoidFn } from '../constants'
 import { GlobalContext } from '../contexts'
+import type { OnPaste } from '../sharedTypes'
 import { inputId, isCaretAtEnd, isCaretAtStart, labelId, listBoxId, optionId } from '../lib'
 
 export type UseInputArgs = {
@@ -9,6 +10,7 @@ export type UseInputArgs = {
   ariaDescribedBy?: string
   ariaErrorMessage?: string
   delimiterKeys: string[]
+  onPaste?: OnPaste
 }
 
 export type UseInputState = Omit<React.ComponentPropsWithRef<'input'>, 'value'> & { value: string }
@@ -26,6 +28,7 @@ export function useInput({
   ariaDescribedBy,
   ariaErrorMessage,
   delimiterKeys,
+  onPaste,
 }: UseInputArgs): UseInputState {
   const { id, comboBoxRef, inputRef, isDisabled, isInvalid, managerRef } = useContext(GlobalContext)
 
@@ -47,6 +50,10 @@ export function useInput({
       if (comboBoxRef.current?.contains(e.relatedTarget) === false) {
         managerRef.current.listBoxCollapse()
       }
+    }
+
+    const onPasteEvent = (e: React.ClipboardEvent<HTMLInputElement>) => {
+      onPaste?.(e)
     }
 
     const onClick = () => {
@@ -129,8 +136,8 @@ export function useInput({
       if (delimiterKeys.includes(e.key)) return onDelimiterKey(e)
     }
 
-    return { onBlur, onChange, onClick, onFocus, onKeyDown }
-  }, [allowBackspace, comboBoxRef, delimiterKeys, inputRef, managerRef])
+    return { onBlur, onChange, onClick, onFocus, onKeyDown, onPaste: onPasteEvent }
+  }, [allowBackspace, comboBoxRef, delimiterKeys, inputRef, managerRef, onPaste])
 
   const { activeOption, isExpanded, value } = managerRef.current.state
 
@@ -151,6 +158,7 @@ export function useInput({
     onClick: isDisabled ? VoidFn : events.onClick,
     onFocus: isDisabled ? VoidFn : events.onFocus,
     onKeyDown: isDisabled ? VoidFn : events.onKeyDown,
+    onPaste: isDisabled ? VoidFn : events.onPaste,
     ref: inputRef,
     role: 'combobox',
     type: 'text',
