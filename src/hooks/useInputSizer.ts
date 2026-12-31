@@ -1,4 +1,5 @@
-import React, { useContext, useLayoutEffect, useRef, useState } from 'react'
+import type React from 'react'
+import { useContext, useLayoutEffect, useRef, useState } from 'react'
 import { GlobalContext } from '../contexts'
 
 const SizerStyles: React.CSSProperties = {
@@ -38,13 +39,14 @@ export function useInputSizer({ allowResize = true, text }: UseInputSizerArgs): 
     if (allowResize && inputRef.current && sizerRef.current && window.getComputedStyle) {
       const inputStyle = window.getComputedStyle(inputRef.current)
 
-      StyleProps.forEach((prop) => {
+      StyleProps.forEach(prop => {
         const value = inputStyle.getPropertyValue(prop)
         sizerRef.current.style.setProperty(prop, value)
       })
     }
-  }, [allowResize, inputRef, sizerRef])
+  }, [allowResize, inputRef])
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies(text): used as a trigger only
   useLayoutEffect(() => {
     if (allowResize) {
       // scrollWidth is designed to be fast not accurate.

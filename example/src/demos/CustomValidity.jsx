@@ -8,14 +8,14 @@ export function CustomValidity() {
   const [selected, setSelected] = useState([])
 
   const onAdd = useCallback(
-    (newTag) => {
+    newTag => {
       setSelected([...selected, newTag])
     },
     [selected]
   )
 
   const onDelete = useCallback(
-    (index) => {
+    index => {
       setSelected(selected.filter((_, i) => i !== index))
     },
     [selected]

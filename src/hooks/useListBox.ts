@@ -1,4 +1,5 @@
-import React, { useCallback, useContext, useEffect } from 'react'
+import type React from 'react'
+import { useCallback, useContext, useEffect } from 'react'
 import { GlobalContext } from '../contexts'
 import { labelId, listBoxId } from '../lib'
 

@@ -1,8 +1,8 @@
 import React, { useContext } from 'react'
-import { useTagList } from '../hooks'
 import { GlobalContext } from '../contexts'
-import type { TagProps } from './'
+import { useTagList } from '../hooks'
 import type { ClassNames } from '../sharedTypes'
+import type { TagProps } from './'
 
 type TagListRendererProps = React.ComponentPropsWithRef<'ul'> & {
   classNames: ClassNames
@@ -16,11 +16,11 @@ const DefaultTagList: TagListRenderer = ({
   ...tagListProps
 }: TagListRendererProps) => {
   return (
-    <ul className={classNames.tagList} {...tagListProps} role="list">
-      {React.Children.map(children, (child) => {
+    <ul className={classNames.tagList} {...tagListProps}>
+      {React.Children.map(children, child => {
         if (React.isValidElement(child)) {
           return (
-            <li className={classNames.tagListItem} key={child.key} role="listitem">
+            <li className={classNames.tagListItem} key={child.key}>
               {child}
             </li>
           )

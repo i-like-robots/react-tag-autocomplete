@@ -1,4 +1,5 @@
-import React, { useContext, useMemo, useState } from 'react'
+import type React from 'react'
+import { useContext, useMemo, useState } from 'react'
 import { GlobalContext } from '../contexts'
 import { labelId, rootId } from '../lib'
 import type { OnBlur, OnFocus } from '../sharedTypes'

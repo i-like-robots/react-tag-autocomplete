@@ -1,13 +1,19 @@
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ReactTags } from '../../../src'
 
-function debounce(fn, delay = 100) {
-  let timeoutID
+export function useDebouncedCallback(callback, delay) {
+  const timer = useRef()
 
-  return function (...args) {
-    clearTimeout(timeoutID)
-    timeoutID = setTimeout(() => fn(...args), delay)
-  }
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  return useMemo(
+    () =>
+      (...args) => {
+        clearTimeout(timer.current)
+        timer.current = setTimeout(() => callback(...args), delay)
+      },
+    [callback, delay]
+  )
 }
 
 async function fetchData(value) {
@@ -17,7 +23,7 @@ async function fetchData(value) {
 
     if (response.ok) {
       const data = await response.json()
-      return data.results.map((item) => ({ value: item.url, label: item.name }))
+      return data.results.map(item => ({ value: item.url, label: item.name }))
     } else {
       throw Error(`The API returned a ${response.status}`)
     }
@@ -33,7 +39,7 @@ export function AsyncSuggestions() {
   const [suggestions, setSuggestions] = useState([])
 
   const onAdd = useCallback(
-    (newTag) => {
+    newTag => {
       setSelected([...selected, newTag])
       setSuggestions([])
     },
@@ -41,14 +47,14 @@ export function AsyncSuggestions() {
   )
 
   const onDelete = useCallback(
-    (index) => {
+    index => {
       setSelected(selected.filter((_, i) => i !== index))
     },
     [selected]
   )
 
-  const onInput = useCallback(
-    debounce(async (value) => {
+  const onInput = useDebouncedCallback(
+    async value => {
       if (isBusy) return
 
       setIsBusy(true)
@@ -61,7 +67,7 @@ export function AsyncSuggestions() {
       } finally {
         setIsBusy(false)
       }
-    }),
+    },
     [isBusy]
   )
 

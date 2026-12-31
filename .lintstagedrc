@@ -1,0 +1,3 @@
+{
+  "**/*.{ts,tsx,js,cjs,mjs,jsx,json,yml}": ["biome check --fix"]
+}

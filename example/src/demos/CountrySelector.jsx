@@ -14,21 +14,21 @@ export function CountrySelector() {
   })
 
   const onAdd = useCallback(
-    (newTag) => {
+    newTag => {
       setSelected([...selected, newTag])
     },
     [selected]
   )
 
   const onDelete = useCallback(
-    (index) => {
+    index => {
       setSelected(selected.filter((_, i) => i !== index))
     },
     [selected]
   )
 
   const onOptionChange = useCallback(
-    (e) => {
+    e => {
       setOptions({ ...options, [e.target.name]: e.target.checked })
     },
     [options]

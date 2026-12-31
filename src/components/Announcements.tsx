@@ -24,11 +24,11 @@ export function Announcements({
 
   const logsRef = useRef<string[]>([])
 
-  managerRef.current.flags.tagsAdded.forEach((tag) => {
+  managerRef.current.flags.tagsAdded.forEach(tag => {
     logsRef.current.push(replacePlaceholder(ariaAddedText, tag.label))
   })
 
-  managerRef.current.flags.tagsDeleted.forEach((tag) => {
+  managerRef.current.flags.tagsDeleted.forEach(tag => {
     logsRef.current.push(replacePlaceholder(ariaDeletedText, tag.label))
   })
 

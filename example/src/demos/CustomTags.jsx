@@ -9,20 +9,20 @@ export function CustomTags() {
   const [selected, setSelected] = useState([])
 
   const onAdd = useCallback(
-    (newTag) => {
+    newTag => {
       setSelected([...selected, newTag])
     },
     [selected]
   )
 
   const onDelete = useCallback(
-    (tagIndex) => {
+    tagIndex => {
       setSelected(selected.filter((_, i) => i !== tagIndex))
     },
     [selected]
   )
 
-  const onValidate = useCallback((value) => isValid(value), [])
+  const onValidate = useCallback(value => isValid(value), [])
 
   return (
     <>
