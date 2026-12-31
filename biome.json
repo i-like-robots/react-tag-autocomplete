@@ -15,7 +15,7 @@
     "includes": ["**/*", "!dist/**"]
   },
   "javascript": {
-    "jsxRuntime": "transparent",
+    "jsxRuntime": "reactClassic",
     "formatter": {
       "arrowParentheses": "asNeeded",
       "quoteStyle": "single",

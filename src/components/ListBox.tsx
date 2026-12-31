@@ -1,8 +1,8 @@
 import React, { useContext } from 'react'
 import { GlobalContext } from '../contexts'
 import { useListBox } from '../hooks'
-import { OptionProps } from './Option'
 import type { ClassNames } from '../sharedTypes'
+import type { OptionProps } from './Option'
 
 type ListBoxRendererProps = React.ComponentPropsWithRef<'div'> & {
   children: React.ReactNode

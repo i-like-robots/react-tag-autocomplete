@@ -7,7 +7,7 @@ export default {
       entry: 'src/index.ts',
       name: 'ReactTags',
       formats: ['es', 'cjs', 'umd'],
-      fileName: (format) => `ReactTags.${format}.js`,
+      fileName: format => `ReactTags.${format}.js`,
     },
     rollupOptions: {
       // make sure to externalize deps that shouldn't be bundled

@@ -1,11 +1,11 @@
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import React from 'react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import userEvent from '@testing-library/user-event'
-import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
-import { Harness, MockedOnAdd } from './Harness'
 import { suggestions } from '../../example/src/countries'
-import type { MockedOnDelete, MockedOnInput, MockedOnValidate } from './Harness'
 import type { SuggestionsTransform } from '../sharedTypes'
+import type { MockedOnDelete, MockedOnInput, MockedOnValidate } from './Harness'
+import { Harness, type MockedOnAdd } from './Harness'
 
 describe('React Tags Autocomplete', () => {
   let harness: Harness
@@ -163,7 +163,7 @@ describe('React Tags Autocomplete', () => {
     })
 
     it('does not call any callbacks when the active option is disabled and enter key is pressed', async () => {
-      const newSuggestions = suggestions.map((item) => ({ ...item, disabled: true }))
+      const newSuggestions = suggestions.map(item => ({ ...item, disabled: true }))
       harness.rerender({ suggestions: newSuggestions })
 
       await userEvent.type(harness.input, 'aus{arrowdown}{enter}')
@@ -344,11 +344,11 @@ describe('React Tags Autocomplete', () => {
 
   describe('sizer', () => {
     beforeEach(() => {
+      // biome-ignore lint/correctness/noComponentHookFactories: allow for testing
       const Styles: React.FC<React.PropsWithChildren<Record<string, unknown>>> = ({ children }) => {
-        const styles = 'input { font-family: FooBar; font-size: 12px; }'
         return (
           <div>
-            <style dangerouslySetInnerHTML={{ __html: styles }}></style>
+            <style>{'input { font-family: FooBar; font-size: 12px; }'}</style>
             {children}
           </div>
         )
@@ -412,7 +412,7 @@ describe('React Tags Autocomplete', () => {
 
       expect(options.length).toBe(5)
 
-      options.forEach((option) => {
+      options.forEach(option => {
         expect(option.textContent).toMatch(/uni/i)
       })
     })
@@ -422,7 +422,7 @@ describe('React Tags Autocomplete', () => {
 
       const options = screen.queryAllByRole('option')
 
-      options.forEach((option) => {
+      options.forEach(option => {
         expect(option.innerHTML).toMatch(/<mark class="[^"]+">uni<\/mark>/i)
       })
     })
@@ -508,7 +508,7 @@ describe('React Tags Autocomplete', () => {
     })
 
     it('ignores clicks on disabled options', async () => {
-      const newSuggestions = suggestions.map((item) => ({ ...item, disabled: true }))
+      const newSuggestions = suggestions.map(item => ({ ...item, disabled: true }))
       harness.rerender({ suggestions: newSuggestions })
 
       harness.listBoxExpand()
@@ -712,9 +712,7 @@ describe('React Tags Autocomplete', () => {
       await userEvent.type(harness.input, 'gi{arrowdown}{arrowdown}')
       expect(harness.activeOption.textContent).toBe('British Virgin Islands')
 
-      const newSuggestions = [...suggestions].filter(
-        (tag) => tag.label !== 'British Virgin Islands'
-      )
+      const newSuggestions = [...suggestions].filter(tag => tag.label !== 'British Virgin Islands')
       harness.rerender({ suggestions: newSuggestions })
 
       expect(harness.activeOption).toBeNull()
@@ -845,8 +843,8 @@ describe('React Tags Autocomplete', () => {
         const matcher = new RegExp(query, 'i')
 
         return suggestions
-          .filter((option) => matcher.test(option.label))
-          .map((option) => ({
+          .filter(option => matcher.test(option.label))
+          .map(option => ({
             label: `## ${option.label}`,
             value: option.value,
           }))
@@ -934,7 +932,7 @@ describe('React Tags Autocomplete', () => {
 
       expect(harness.options.length).toBeGreaterThan(0)
 
-      harness.options.forEach((option) => {
+      harness.options.forEach(option => {
         expect(option.id).toMatch(/^react-tags-option-/)
         expect(option.textContent).toMatch(/Custom [\w\s]+/)
       })
@@ -951,7 +949,7 @@ describe('React Tags Autocomplete', () => {
 
       expect(harness.options.length).toBeGreaterThan(0)
 
-      harness.options.forEach((option) => {
+      harness.options.forEach(option => {
         expect(option.innerHTML).toMatch(/<b>Custom uni<\/b>/i)
       })
     })
@@ -959,7 +957,7 @@ describe('React Tags Autocomplete', () => {
     it('renders a custom tag list component when provided', () => {
       const renderer: Harness['props']['renderTagList'] = ({ children, classNames, ...props }) => (
         <ul id="custom-tag-list" className={classNames.tagList} {...props}>
-          {React.Children.map(children, (child) => {
+          {React.Children.map(children, child => {
             if (React.isValidElement(child)) {
               return (
                 <li className={classNames.tagListItem} key={child.key}>
@@ -987,7 +985,7 @@ describe('React Tags Autocomplete', () => {
 
       expect(harness.selectedTags.length).toBeGreaterThan(0)
 
-      harness.selectedTags.forEach((option) => {
+      harness.selectedTags.forEach(option => {
         expect(option.textContent).toMatch(/Custom [\w\s]+/)
       })
     })

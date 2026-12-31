@@ -17,7 +17,7 @@ export function exactRegExp(query: string): RegExp {
 export function matchTagsPartial(query: string, suggestions: TagSuggestion[]): TagSuggestion[] {
   if (query) {
     const regexp = partialRegExp(query)
-    return suggestions.filter((item) => regexp.test(item.label))
+    return suggestions.filter(item => regexp.test(item.label))
   } else {
     return [].concat(suggestions)
   }
@@ -25,5 +25,5 @@ export function matchTagsPartial(query: string, suggestions: TagSuggestion[]): T
 
 export function matchTagExact(query: string, suggestions: TagSuggestion[]): TagSuggestion | null {
   const regexp = exactRegExp(query)
-  return suggestions.find((item) => regexp.test(item.label)) || null
+  return suggestions.find(item => regexp.test(item.label)) || null
 }

@@ -6,14 +6,14 @@ export function UsingTheAPI() {
   const [selected, setSelected] = useState([])
 
   const onAdd = useCallback(
-    (newTag) => {
+    newTag => {
       setSelected([...selected, newTag])
     },
     [selected]
   )
 
   const onDelete = useCallback(
-    (index) => {
+    index => {
       setSelected(selected.filter((_, i) => i !== index))
     },
     [selected]
@@ -23,11 +23,11 @@ export function UsingTheAPI() {
 
   const focus = useCallback(() => {
     api.current.input.focus()
-  }, [api])
+  }, [])
 
   const clear = useCallback(() => {
     api.current.input.value = ''
-  }, [api])
+  }, [])
 
   // NOTE: if focus moves from the component input to this button then the listbox will be
   // closed immediately so this avoids toggling it instantly back to its previous state
@@ -39,16 +39,13 @@ export function UsingTheAPI() {
     } else {
       api.current.listBox.isExpanded ? api.current.listBox.collapse() : api.current.listBox.expand()
     }
-  }, [api])
+  }, [])
 
-  const toggleCapture = useCallback(
-    (e) => {
-      if (api.current.listBox.isExpanded && e.target !== document.activeElement) {
-        skipToggle.current = true
-      }
-    },
-    [api]
-  )
+  const toggleCapture = useCallback(e => {
+    if (api.current.listBox.isExpanded && e.target !== document.activeElement) {
+      skipToggle.current = true
+    }
+  }, [])
 
   return (
     <>

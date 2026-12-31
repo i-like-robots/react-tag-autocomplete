@@ -1,6 +1,7 @@
-import React, { useMemo, useRef, useState } from 'react'
-import { arrayDiff, findSelectedOption, findTagIndex, loopOptionsIndex } from '../lib'
+import type React from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { NewOptionValue, NoOptionsValue } from '../constants'
+import { arrayDiff, findSelectedOption, findTagIndex, loopOptionsIndex } from '../lib'
 import type {
   OnAdd,
   OnCollapse,

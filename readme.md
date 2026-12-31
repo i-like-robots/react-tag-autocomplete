@@ -391,7 +391,7 @@ A custom selected tag list component to render. Receives the selected tags as ch
 function CustomTagList({ children, classNames, ...tagListprops }) {
   return (
     <ul className={classNames.tagList} {...tagListprops}>
-      {React.Children.map(children, (child) => (
+      {React.Children.map(children, child => (
         <li className={classNames.tagListItem} key={child.key}>
           {child}
         </li>

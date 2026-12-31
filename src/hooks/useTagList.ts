@@ -23,7 +23,7 @@ export function useTagList({ label }: UseTagListArgs): UseTagListState {
         rootRef.current?.focus({ preventScroll: true })
       }
     }
-  }, [isFocusInList, listRef, rootRef, tagDeleted])
+  }, [isFocusInList, rootRef, tagDeleted])
 
   return { ref: listRef, 'aria-label': label }
 }

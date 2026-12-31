@@ -1,14 +1,14 @@
-import React from 'react'
-import axe from 'axe-core'
-import { afterEach, describe, it } from 'vitest'
 import { cleanup } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { Harness } from './Harness'
+import axe from 'axe-core'
+import React from 'react'
+import { afterEach, describe, it } from 'vitest'
 import { suggestions } from '../../example/src/countries'
+import { Harness } from './Harness'
 
 function formatAxeErrors(results: axe.AxeResults): Error | undefined {
-  const violations = results.violations.map((violation) => {
-    const issues = violation.nodes.map((node) => {
+  const violations = results.violations.map(violation => {
+    const issues = violation.nodes.map(node => {
       const selector = node.target.join(', ')
       return `${selector} ➡ ${node.failureSummary}`
     })

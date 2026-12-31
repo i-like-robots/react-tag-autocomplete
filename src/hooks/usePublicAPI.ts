@@ -1,4 +1,5 @@
-import React, { useRef } from 'react'
+import type React from 'react'
+import { useRef } from 'react'
 import type { PublicAPI, Tag } from '../sharedTypes'
 import type { UseManagerState } from './useManager'
 
