@@ -235,7 +235,7 @@ describe('React Tags Autocomplete', () => {
       fireEvent.paste(harness.input, { clipboardData })
 
       expect(callback).toHaveBeenCalledOnce()
-      expect(callback.mock.calls[0][0].clipboardData.getData('text')).toBe('France, Germany')
+      expect(callback).toHaveBeenCalledWith(expect.objectContaining({ clipboardData }))
     })
 
     it('does not call the paste callback when disabled', () => {

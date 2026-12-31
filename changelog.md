@@ -1,8 +1,12 @@
 # Changelog
 
+## v7.6.0
+
+- Added `onPaste` callback, contributed by @Kakahaja07
+
 ## v7.5.2
 
-- Fixed an issue where open options could be click after disabling the input, contributed by @Xapollon430
+- Fixed an issue where open options could be clicked after disabling the input, contributed by @Xapollon430
 
 ## v7.5.1
 

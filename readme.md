@@ -95,8 +95,8 @@ function CountrySelector() {
 - [`onDelete`](#ondelete-required)
 - [`onExpand`](#onExpand-optional)
 - [`onFocus`](#onFocus-optional)
-- [`onInput`](#oninput-optional)
-- [`onPaste`](#onpaste-optional)
+- [`onInput`](#onInput-optional)
+- [`onPaste`](#onPaste-optional)
 - [`onShouldCollapse`](#onShouldCollapse-optional)
 - [`onShouldExpand`](#onShouldExpand-optional)
 - [`onValidate`](#onValidate-optional)
@@ -264,7 +264,7 @@ function onInput(value) {
 
 #### onPaste (optional)
 
-Callback function called when text is pasted into the input. Receives the clipboard event, so you can read the pasted text and add tags yourself. Call `event.preventDefault()` if you do not want the pasted text to be added to the input value. Example:
+Callback function called when text is pasted into the input. Receives the original clipboard event, so you can read the pasted text. Call `event.preventDefault()` if you do not want the pasted text to be added to the input value. Example:
 
 ```js
 function onPaste(event) {
@@ -272,9 +272,9 @@ function onPaste(event) {
 
   text
     .split(',')
-    .map((label) => label.trim())
+    .map(label => label.trim())
     .filter(Boolean)
-    .forEach((label) => onAdd({ label, value: label }))
+    .forEach(label => onAdd({ label, value: label }))
 
   event.preventDefault()
 }

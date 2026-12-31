@@ -5,12 +5,8 @@ coverage/
 src/
 
 .editorconfig
-.eslintcache
-.eslintignore
-.eslintrc.js
-.lintstagedrc.js
-.prettierignore
-.prettierrc.json
+.lintstagedrc
 *.tsbuildinfo
+biome.json
 tsconfig.json
 vite.config.js
